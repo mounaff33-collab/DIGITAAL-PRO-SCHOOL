@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دجيتال برو سكول — المدرسة الإلكترونية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b1e4b;--blue:#1840b0;--sky:#2e6be6;
+  --gold:#f0b429;--gold-l:#ffd666;
+  --white:#fff;--off:#f5f7ff;--muted:#6b7a99;
+  --border:#e2e8f8;--text:#0f172a;--success:#059669;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;color:var(--text);background:var(--white);overflow-x:hidden}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:var(--sky);border-radius:3px}
+
+/* ── NAV ── */
+header{position:fixed;top:0;width:100%;z-index:999;background:rgba(11,30,75,.97);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07);transition:box-shadow .3s}
+header.sc{box-shadow:0 4px 40px rgba(0,0,0,.4)}
+nav{max-width:1280px;margin:0 auto;padding:0 28px;height:68px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer}
+.bmark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--gold-l));display:grid;place-items:center;font-size:20px;box-shadow:0 4px 18px rgba(240,180,41,.45)}
+.bname{color:#fff;font-weight:900;font-size:1.1rem}.bname em{color:var(--gold);font-style:normal}
+.nmenu{display:flex;align-items:center;gap:4px;list-style:none}
+.nmenu a{color:rgba(255,255,255,.75);text-decoration:none;font-size:.88rem;font-weight:600;padding:7px 13px;border-radius:8px;transition:.2s;cursor:pointer}
+.nmenu a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nbtn{background:var(--gold)!important;color:var(--navy)!important;padding:8px 20px!important;border-radius:25px!important;font-weight:800!important}
+.nbtn:hover{background:var(--gold-l)!important;box-shadow:0 6px 22px rgba(240,180,41,.4);transform:translateY(-1px)}
+
+/* ── PAGES ── */
+.pg{display:none;padding-top:68px;min-height:100vh}.pg.on{display:block}
+
+/* ══ HOME ══ */
+.hero{position:relative;overflow:hidden;background:var(--navy);min-height:calc(100vh - 68px);display:flex;align-items:center}
+.hbg{position:absolute;inset:0;
+  background:radial-gradient(ellipse 75% 60% at 65% 50%,rgba(46,107,230,.28) 0%,transparent 70%),
+             radial-gradient(ellipse 40% 50% at 5% 85%,rgba(240,180,41,.1) 0%,transparent 60%)}
+.hgrid{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:52px 52px}
+.hinner{position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:80px 28px;
+  display:grid;grid-template-columns:1fr 430px;gap:56px;align-items:center}
+
+.htag{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(240,180,41,.4);
+  background:rgba(240,180,41,.08);color:var(--gold);padding:6px 16px;border-radius:30px;
+  font-size:.82rem;font-weight:700;margin-bottom:26px;animation:sD .6s ease both}
+.htitle{font-size:clamp(2rem,4vw,3.2rem);color:#fff;font-weight:900;line-height:1.2;
+  margin-bottom:20px;animation:sU .7s .1s ease both}
+.htitle .ac{color:var(--gold)}
+.hdesc{color:rgba(255,255,255,.72);font-size:1.02rem;line-height:1.85;
+  margin-bottom:38px;animation:sU .7s .2s ease both}
+.hbtns{display:flex;gap:14px;flex-wrap:wrap;animation:sU .7s .3s ease both}
+.bgold{background:var(--gold);color:var(--navy);padding:13px 32px;border-radius:30px;
+  font-weight:800;font-size:.97rem;border:none;cursor:pointer;transition:.3s;
+  box-shadow:0 8px 28px rgba(240,180,41,.4);font-family:'Cairo',sans-serif}
+.bgold:hover{background:var(--gold-l);transform:translateY(-3px);box-shadow:0 14px 36px rgba(240,180,41,.5)}
+.bghost{background:transparent;color:#fff;padding:13px 32px;border-radius:30px;
+  font-weight:700;font-size:.97rem;border:1.5px solid rgba(255,255,255,.35);cursor:pointer;
+  transition:.3s;font-family:'Cairo',sans-serif}
+.bghost:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.7)}
+.hkpis{display:flex;gap:30px;margin-top:46px;animation:sU .7s .4s ease both}
+.knum{font-size:1.9rem;font-weight:900;color:var(--gold);line-height:1}
+.klbl{font-size:.77rem;color:rgba(255,255,255,.55);margin-top:4px}
+
+/* hero float card */
+.hcard{background:rgba(255,255,255,.07);backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.13);border-radius:24px;padding:26px;
+  animation:float 5s ease-in-out infinite,sU .8s .2s ease both;
+  box-shadow:0 24px 60px rgba(0,0,0,.35)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hclbl{color:rgba(255,255,255,.5);font-size:.76rem;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px}
+.crow{display:flex;align-items:center;gap:12px;padding:12px;border-radius:13px;
+  background:rgba(255,255,255,.05);margin-bottom:9px;cursor:pointer;transition:background .2s}
+.crow:hover{background:rgba(255,255,255,.11)}
+.crico{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-size:1.15rem;flex-shrink:0}
+.crname{color:#fff;font-size:.86rem;font-weight:700}
+.crmeta{color:rgba(255,255,255,.45);font-size:.73rem;margin-top:2px}
+.crbar{height:3px;background:rgba(255,255,255,.12);border-radius:2px;margin-top:5px;overflow:hidden}
+.crfill{height:100%;border-radius:2px;background:var(--gold)}
+.henroll{margin-top:16px;padding:12px;background:var(--gold);color:var(--navy);
+  border-radius:12px;text-align:center;font-weight:800;font-size:.88rem;cursor:pointer;transition:.2s}
+.henroll:hover{background:var(--gold-l)}
+
+/* section commons */
+.eyebrow{display:inline-block;background:rgba(24,64,176,.08);color:var(--blue);
+  padding:5px 14px;border-radius:20px;font-size:.8rem;font-weight:800;margin-bottom:14px}
+.stitle{font-size:clamp(1.7rem,3vw,2.35rem);font-weight:900;line-height:1.25;margin-bottom:12px}
+.stitle .c{color:var(--blue)}
+.ssub{color:var(--muted);font-size:.97rem;line-height:1.8;max-width:540px}
+
+/* HOW */
+.how{padding:90px 28px;background:var(--off)}
+.how-in{max-width:1280px;margin:0 auto}
+.sgrid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:50px}
+.scard{background:#fff;border-radius:20px;padding:26px 22px;border:1px solid var(--border);
+  transition:.3s;position:relative;overflow:hidden}
+.scard:hover{transform:translateY(-6px);box-shadow:0 20px 48px rgba(24,64,176,.1);border-color:var(--sky)}
+.snum{position:absolute;top:16px;left:16px;font-size:3.2rem;font-weight:900;
+  color:rgba(46,107,230,.07);line-height:1;user-select:none}
+.sico{width:52px;height:52px;border-radius:15px;background:linear-gradient(135deg,var(--navy),var(--sky));
+  display:grid;place-items:center;font-size:1.4rem;margin-bottom:18px;
+  box-shadow:0 8px 22px rgba(24,64,176,.3)}
+.scard h3{font-size:.97rem;font-weight:800;margin-bottom:9px}
+.scard p{color:var(--muted);font-size:.86rem;line-height:1.7}
+
+/* LEVELS */
+.levels{padding:90px 28px}
+.lev-in{max-width:1280px;margin:0 auto}
+.lgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:46px}
+.lcard{border-radius:22px;padding:32px;cursor:pointer;transition:.3s;
+  position:relative;overflow:hidden;border:2px solid transparent}
+.lcard:hover{transform:translateY(-6px);box-shadow:0 20px 56px rgba(0,0,0,.18)}
+.lcard.lc1{background:linear-gradient(145deg,#0b2d6b,#1652c2)}
+.lcard.lc2{background:linear-gradient(145deg,#0d4a2a,#1a8a4a)}
+.lcard.lc3{background:linear-gradient(145deg,#5a0a0a,#c0271a)}
+.lbadge{display:inline-block;padding:5px 14px;border-radius:20px;
+  font-size:.75rem;font-weight:800;margin-bottom:18px;background:rgba(255,255,255,.15);color:#fff}
+.ltitle{color:#fff;font-size:1.4rem;font-weight:900;margin-bottom:10px}
+.lsub{color:rgba(255,255,255,.7);font-size:.88rem;line-height:1.7;margin-bottom:20px}
+.lmats{display:flex;flex-wrap:wrap;gap:7px}
+.lmat{background:rgba(255,255,255,.12);color:#fff;padding:4px 12px;
+  border-radius:20px;font-size:.76rem;font-weight:700}
+.lcount{position:absolute;top:24px;left:24px;
+  width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.15);
+  display:grid;place-items:center;font-size:1.5rem}
+
+/* SUBJECTS SHOWCASE */
+.subj{padding:90px 28px;background:var(--off)}
+.subj-in{max-width:1280px;margin:0 auto}
+.subjgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:46px}
+.subjcard{background:#fff;border-radius:18px;padding:22px 16px;text-align:center;
+  border:1.5px solid var(--border);cursor:pointer;transition:.3s}
+.subjcard:hover{border-color:var(--sky);transform:translateY(-5px);box-shadow:0 14px 38px rgba(24,64,176,.1)}
+.subji{font-size:2.2rem;margin-bottom:10px}
+.subjname{font-size:.85rem;font-weight:800;color:var(--navy);line-height:1.3}
+
+/* TESTI */
+.testi{background:var(--navy);padding:90px 28px}
+.testi-in{max-width:1280px;margin:0 auto}
+.testi-in .stitle{color:#fff}
+.testi-in .ssub{color:rgba(255,255,255,.55)}
+.testi-in .eyebrow{background:rgba(240,180,41,.12);color:var(--gold)}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
+.tcard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  border-radius:20px;padding:26px;transition:.3s}
+.tcard:hover{background:rgba(255,255,255,.1);transform:translateY(-4px)}
+.tstars{color:var(--gold);font-size:.95rem;margin-bottom:12px}
+.ttext{color:rgba(255,255,255,.8);font-size:.9rem;line-height:1.75;margin-bottom:18px}
+.tauth{display:flex;align-items:center;gap:11px}
+.tav{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:1rem;flex-shrink:0}
+.tname{color:#fff;font-size:.86rem;font-weight:700}
+.trole{color:rgba(255,255,255,.45);font-size:.76rem}
+
+/* ══ COURSES PAGE ══ */
+.cpwrap{padding:70px 28px 60px;max-width:1280px;margin:0 auto}
+.cphead{text-align:center;padding:44px 0 10px}
+.fbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:26px 0}
+.fbtn{padding:8px 18px;border-radius:25px;border:1.5px solid var(--border);
+  font-family:'Cairo',sans-serif;font-size:.86rem;font-weight:700;
+  cursor:pointer;background:#fff;color:var(--muted);transition:.2s}
+.fbtn.on,.fbtn:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ccard{background:#fff;border-radius:20px;overflow:hidden;
+  border:1px solid var(--border);transition:.3s;cursor:pointer}
+.ccard:hover{transform:translateY(-5px);box-shadow:0 16px 44px rgba(24,64,176,.12)}
+.cthumb{height:150px;display:flex;align-items:center;justify-content:center;
+  font-size:3.2rem;position:relative}
+.clv{position:absolute;top:10px;right:10px;padding:4px 11px;
+  border-radius:20px;font-size:.7rem;font-weight:800}
+.lbeg{background:#d1fae5;color:#065f46}
+.lint{background:#fef3c7;color:#92400e}
+.ladv{background:#fee2e2;color:#991b1b}
+.cbody{padding:18px}
+.ccat{font-size:.73rem;font-weight:700;color:var(--sky);text-transform:uppercase;letter-spacing:.05em;margin-bottom:7px}
+.ctitle{font-size:.97rem;font-weight:800;margin-bottom:8px;line-height:1.4}
+.cdesc{font-size:.83rem;color:var(--muted);line-height:1.6;margin-bottom:14px}
+.cmeta{display:flex;justify-content:space-between;align-items:center;
+  padding-top:12px;border-top:1px solid var(--border)}
+.cinfo{font-size:.78rem;color:var(--muted)}
+.cinfo b{color:var(--text)}
+.cprice{font-size:1.05rem;font-weight:900;color:var(--blue)}
+.cbtn{display:block;width:100%;text-align:center;background:var(--navy);color:#fff;
+  padding:10px;border-radius:11px;margin-top:12px;font-weight:700;font-size:.86rem;
+  border:none;cursor:pointer;transition:.25s;font-family:'Cairo',sans-serif}
+.cbtn:hover{background:var(--blue)}
+
+/* ══ REGISTER PAGE ══ */
+.rpwrap{min-height:calc(100vh - 68px);display:grid;grid-template-columns:1fr 460px;
+  max-width:1280px;margin:0 auto;padding:56px 28px;gap:56px;align-items:start}
+.rleft{padding-top:16px}
+.rhead{font-size:clamp(1.7rem,3vw,2.4rem);font-weight:900;line-height:1.25;margin-bottom:16px}
+.rhead .c{color:var(--blue)}
+.rdesc{color:var(--muted);font-size:.97rem;line-height:1.8;margin-bottom:32px}
+.perks{display:flex;flex-direction:column;gap:16px}
+.perk{display:flex;gap:14px;align-items:flex-start}
+.pico{width:46px;height:46px;flex-shrink:0;border-radius:13px;
+  background:rgba(24,64,176,.08);display:grid;place-items:center;font-size:1.15rem}
+.ptitle{font-weight:800;margin-bottom:3px;font-size:.93rem}
+.pdesc{color:var(--muted);font-size:.83rem;line-height:1.6}
+
+.fwrap{background:#fff;border-radius:24px;padding:32px;
+  border:1px solid var(--border);box-shadow:0 12px 60px rgba(24,64,176,.09);
+  position:sticky;top:86px}
+.ftitle{font-size:1.25rem;font-weight:900;margin-bottom:5px}
+.fsub{color:var(--muted);font-size:.86rem;margin-bottom:24px}
+.tabs2{display:flex;background:var(--off);border-radius:11px;padding:4px;margin-bottom:22px}
+.tab2{flex:1;text-align:center;padding:9px;border-radius:8px;font-size:.86rem;
+  font-weight:700;cursor:pointer;color:var(--muted);transition:.2s}
+.tab2.on{background:#fff;color:var(--navy);box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.fg{margin-bottom:16px}
+.fl{font-size:.83rem;font-weight:700;margin-bottom:6px;display:block}
+.fi,.fs{width:100%;padding:11px 15px;border-radius:11px;border:1.5px solid var(--border);
+  font-family:'Cairo',sans-serif;font-size:.9rem;color:var(--text);
+  background:#fff;transition:.2s;outline:none;-webkit-appearance:none}
+.fi:focus,.fs:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(46,107,230,.12)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fcheck{display:flex;align-items:flex-start;gap:9px;margin-bottom:18px}
+.fcheck input{width:17px;height:17px;margin-top:2px;accent-color:var(--blue);flex-shrink:0}
+.fcheck label{font-size:.8rem;color:var(--muted);line-height:1.5}
+.fcheck a{color:var(--blue)}
+.fsubmit{width:100%;padding:13px;background:linear-gradient(135deg,var(--navy),var(--sky));
+  color:#fff;border:none;border-radius:13px;font-family:'Cairo',sans-serif;
+  font-size:.97rem;font-weight:800;cursor:pointer;transition:.3s;
+  box-shadow:0 8px 28px rgba(24,64,176,.35)}
+.fsubmit:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(24,64,176,.45)}
+.fdiv{text-align:center;color:var(--muted);font-size:.8rem;margin:16px 0;position:relative}
+.fdiv::before,.fdiv::after{content:'';position:absolute;top:50%;width:38%;height:1px;background:var(--border)}
+.fdiv::before{right:0}.fdiv::after{left:0}
+.sbtns{display:flex;gap:9px}
+.sbtn{flex:1;padding:10px;border-radius:11px;border:1.5px solid var(--border);background:#fff;
+  font-family:'Cairo',sans-serif;font-size:.83rem;font-weight:700;cursor:pointer;transition:.2s;
+  display:flex;align-items:center;justify-content:center;gap:6px}
+.sbtn:hover{border-color:var(--sky);background:var(--off)}
+
+/* FOOTER */
+footer{background:#060d1f;color:#fff;padding:56px 28px 24px}
+.fin{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;
+  gap:36px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.07)}
+.fdesc{color:rgba(255,255,255,.5);font-size:.86rem;line-height:1.75;margin-top:12px}
+.fcol h4{font-size:.88rem;font-weight:800;margin-bottom:14px;color:var(--gold)}
+.fcol ul{list-style:none}
+.fcol li{margin-bottom:9px}
+.fcol a{color:rgba(255,255,255,.55);text-decoration:none;font-size:.86rem;transition:.2s;cursor:pointer}
+.fcol a:hover{color:#fff}
+.fbot{max-width:1280px;margin:0 auto;padding-top:22px;
+  display:flex;justify-content:space-between;align-items:center;
+  color:rgba(255,255,255,.35);font-size:.8rem}
+
+/* ANIMATIONS */
+@keyframes sD{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sU{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+.rv.vis{opacity:1;transform:translateY(0)}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(120px);
+  background:var(--success);color:#fff;padding:13px 26px;border-radius:30px;
+  font-weight:700;font-size:.92rem;box-shadow:0 10px 30px rgba(5,150,105,.4);
+  transition:transform .5s cubic-bezier(.34,1.56,.64,1);z-index:9999}
+.toast.sh{transform:translateX(-50%) translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .hinner{grid-template-columns:1fr}.hcard{display:none}
+  .sgrid4,.lgrid,.tgrid,.cgrid{grid-template-columns:repeat(2,1fr)}
+  .subjgrid{grid-template-columns:repeat(3,1fr)}
+  .rpwrap{grid-template-columns:1fr}
+  .fin{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .nmenu{display:none}
+  .sgrid4,.lgrid,.tgrid,.cgrid,.subjgrid{grid-template-columns:1fr}
+  .frow{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ════ HEADER ════ -->
+<header id="H">
+  <nav>
+    <div class="brand" onclick="go('home')">
+      <div class="bmark">🎓</div>
+      <div class="bname">دجيتال <em>برو سكول</em></div>
+    </div>
+    <ul class="nmenu">
+      <li><a onclick="go('home')">الرئيسية</a></li>
+      <li><a onclick="go('courses')">الدروس</a></li>
+      <li><a onclick="go('home');setTimeout(()=>document.getElementById('levels').scrollIntoView({behavior:'smooth'}),120)">المستويات</a></li>
+      <li><a onclick="go('register')" class="nbtn">سجّل مجاناً</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ════════════ HOME ════════════ -->
+<div class="pg on" id="pg-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hbg"></div><div class="hgrid"></div>
+    <div class="hinner">
+      <div>
+        <div class="htag">🌟 المدرسة الإلكترونية الأولى بالمغرب</div>
+        <h1 class="htitle">تعلّم مواد المدرسة<br><span class="ac">بطريقة جديدة وسهلة</span></h1>
+        <p class="hdesc">من الابتدائي حتى الثانوي — دروس مصورة في الرياضيات، العلوم، اللغات والتاريخ. أساتذة خبراء يشرحون بطريقة واضحة ومبسطة.</p>
+        <div class="hbtns">
+          <button class="bgold" onclick="go('register')">🚀 ابدأ مجاناً</button>
+          <button class="bghost" onclick="go('courses')">📚 استعرض الدروس</button>
+        </div>
+        <div class="hkpis">
+          <div><div class="knum">+500</div><div class="klbl">طالب مسجّل</div></div>
+          <div><div class="knum">+200</div><div class="klbl">درس متاح</div></div>
+          <div><div class="knum">3</div><div class="klbl">مستويات دراسية</div></div>
+        </div>
+      </div>
+      <!-- float card -->
+      <div class="hcard">
+        <div class="hclbl">📈 الدروس الأكثر متابعة</div>
+        <div class="crow" onclick="go('courses')">
+          <div class="crico" style="background:rgba(46,107,230,.18)">🔢</div>
+          <div style="flex:1"><div class="crname">الرياضيات — الثانوي</div><div class="crmeta">218 طالب</div><div class="crbar"><div class="crfill" style="width:90%"></div></div></div>
+        </div>
+        <div class="crow" onclick="go('courses')">
+          <div class="crico" style="background:rgba(5,150,105,.18)">⚗️</div>
+          <div style="flex:1"><div class="crname">الفيزياء والكيمياء — الإعدادي</div><div class="crmeta">154 طالب</div><div class="crbar"><div class="crfill" style="width:72%"></div></div></div>
+        </div>
+        <div class="crow" onclick="go('courses')">
+          <div class="crico" style="background:rgba(240,180,41,.18)">🌍</div>
+          <div style="flex:1"><div class="crname">التاريخ والجغرافيا — الإعدادي</div><div class="crmeta">132 طالب</div><div class="crbar"><div class="crfill" style="width:60%"></div></div></div>
+        </div>
+        <div class="henroll" onclick="go('register')">✨ انضم إلى الآلاف من الطلبة</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how">
+    <div class="how-in">
+      <div class="rv" style="text-align:center">
+        <div class="eyebrow">⚙️ كيف يعمل</div>
+        <h2 class="stitle">أربع خطوات نحو <span class="c">النجاح</span></h2>
+        <p class="ssub" style="margin:0 auto">تعلّم بطريقة مريحة تناسب جدولك الدراسي</p>
+      </div>
+      <div class="sgrid4">
+        <div class="scard rv"><div class="snum">01</div><div class="sico">📝</div><h3>سجّل حسابك</h3><p>أنشئ حسابك المجاني في دقيقة واحدة واختر مستواك الدراسي.</p></div>
+        <div class="scard rv"><div class="snum">02</div><div class="sico">📖</div><h3>اختر المادة</h3><p>تصفّح الدروس حسب المادة والمستوى واختر ما تحتاجه بالضبط.</p></div>
+        <div class="scard rv"><div class="snum">03</div><div class="sico">🎬</div><h3>شاهد الدروس</h3><p>فيديوهات شرح واضحة مع تمارين وأمثلة يمكنك مراجعتها في أي وقت.</p></div>
+        <div class="scard rv"><div class="snum">04</div><div class="sico">🏆</div><h3>اجتز الامتحانات</h3><p>اختبر نفسك باختبارات وامتحانات تفاعلية لتتحقق من مستواك.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEVELS -->
+  <section class="levels" id="levels">
+    <div class="lev-in">
+      <div class="rv" style="text-align:center">
+        <div class="eyebrow">🎒 المستويات الدراسية</div>
+        <h2 class="stitle">اختر <span class="c">مستواك</span></h2>
+        <p class="ssub" style="margin:0 auto">محتوى تعليمي مصمم خصيصاً لكل مرحلة دراسية وفق المنهج المغربي</p>
+      </div>
+      <div class="lgrid">
+        <div class="lcard lc1 rv" onclick="filterAndGo('ابتدائي')">
+          <div class="lcount">🏫</div>
+          <div class="lbadge">المرحلة الأولى</div>
+          <div class="ltitle">الابتدائي</div>
+          <div class="lsub">من السنة الأولى حتى السادسة — دروس مبسطة وممتعة تبني قواعد المعرفة الأساسية.</div>
+          <div class="lmats">
+            <span class="lmat">🔢 الرياضيات</span>
+            <span class="lmat">📝 اللغة العربية</span>
+            <span class="lmat">🌍 الاجتماعيات</span>
+            <span class="lmat">🔬 العلوم</span>
+          </div>
+        </div>
+        <div class="lcard lc2 rv" onclick="filterAndGo('إعدادي')">
+          <div class="lcount">📚</div>
+          <div class="lbadge">المرحلة الثانية</div>
+          <div class="ltitle">الإعدادي</div>
+          <div class="lsub">من السنة الأولى حتى الثالثة إعدادي — تعمّق في المواد الأساسية وتحضير للثانوي.</div>
+          <div class="lmats">
+            <span class="lmat">🔢 الرياضيات</span>
+            <span class="lmat">⚗️ الفيزياء</span>
+            <span class="lmat">🌍 التاريخ</span>
+            <span class="lmat">🧬 العلوم</span>
+          </div>
+        </div>
+        <div class="lcard lc3 rv" onclick="filterAndGo('ثانوي')">
+          <div class="lcount">🎓</div>
+          <div class="lbadge">المرحلة الثالثة</div>
+          <div class="ltitle">الثانوي</div>
+          <div class="lsub">من الأولى حتى الباكالوريا — تحضير مكثف للامتحانات الوطنية مع جميع الشعب.</div>
+          <div class="lmats">
+            <span class="lmat">🔢 الرياضيات</span>
+            <span class="lmat">⚗️ الفيزياء</span>
+            <span class="lmat">🧬 العلوم</span>
+            <span class="lmat">🇫🇷 الفرنسية</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBJECTS -->
+  <section class="subj">
+    <div class="subj-in">
+      <div class="rv" style="text-align:center">
+        <div class="eyebrow">📐 المواد الدراسية</div>
+        <h2 class="stitle">كل المواد في <span class="c">مكان واحد</span></h2>
+        <p class="ssub" style="margin:0 auto">من الرياضيات حتى التاريخ — كل ما تحتاجه موجود</p>
+      </div>
+      <div class="subjgrid">
+        <div class="subjcard rv" onclick="filterAndGo('رياضيات')"><div class="subji">🔢</div><div class="subjname">الرياضيات</div></div>
+        <div class="subjcard rv" onclick="filterAndGo('فيزياء')"><div class="subji">⚗️</div><div class="subjname">الفيزياء والكيمياء</div></div>
+        <div class="subjcard rv" onclick="filterAndGo('عربية')"><div class="subji">📝</div><div class="subjname">اللغة العربية</div></div>
+        <div class="subjcard rv" onclick="filterAndGo('فرنسية')"><div class="subji">🇫🇷</div><div class="subjname">اللغة الفرنسية</div></div>
+        <div class="subjcard rv" onclick="filterAndGo('إنجليزية')"><div class="subji">🇬🇧</div><div class="subjname">اللغة الإنجليزية</div></div>
+        <div class="subjcard rv" onclick="filterAndGo('تاريخ')"><div class="subji">🌍</div><div class="subjname">التاريخ والجغرافيا</div></div>
+        <div class="subjcard rv" onclick="filterAndGo('علوم')"><div class="subji">🧬</div><div class="subjname">العلوم الطبيعية</div></div>
+        <div class="subjcard rv" onclick="filterAndGo('إسلامية')"><div class="subji">📖</div><div class="subjname">التربية الإسلامية</div></div>
+        <div class="subjcard rv" onclick="filterAndGo('فلسفة')"><div class="subji">🧠</div><div class="subjname">الفلسفة</div></div>
+        <div class="subjcard rv" onclick="filterAndGo('اقتصاد')"><div class="subji">📊</div><div class="subjname">الاقتصاد والتسيير</div></div>
+        <div class="subjcard rv" onclick="filterAndGo('إعلاميات')"><div class="subji">💻</div><div class="subjname">الإعلاميات</div></div>
+        <div class="subjcard rv" onclick="go('courses')"><div class="subji">✨</div><div class="subjname">كل المواد</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testi">
+    <div class="testi-in">
+      <div class="rv" style="text-align:center">
+        <div class="eyebrow">💬 آراء الطلبة</div>
+        <h2 class="stitle">ماذا قالوا <span class="c" style="color:var(--gold)">عنّا؟</span></h2>
+        <p class="ssub" style="margin:0 auto">طلبة حسّنوا نتائجهم الدراسية معنا</p>
+      </div>
+      <div class="tgrid">
+        <div class="tcard rv">
+          <div class="tstars">★★★★★</div>
+          <p class="ttext">"كنت ضعيف في الرياضيات، ودجيتال برو سكول ساعدتني نفهم كلشي من الصفر. الأستاذ كيشرح بطريقة واضحة جداً وفالنهاية ربحت 16 في الفصل."</p>
+          <div class="tauth"><div class="tav" style="background:rgba(46,107,230,.2)">👦</div><div><div class="tname">أيمن الناصري</div><div class="trole">طالب ثانوي — فاس</div></div></div>
+        </div>
+        <div class="tcard rv">
+          <div class="tstars">★★★★★</div>
+          <p class="ttext">"الفيزياء والكيمياء كانت صعبة عليّ، لكن مع الدروس المصورة والتمارين المحلولة اللي فالمنصة، وليت نفهم كلشي وزيدت نقطتي من 10 لـ 17."</p>
+          <div class="tauth"><div class="tav" style="background:rgba(5,150,105,.2)">👧</div><div><div class="tname">مريم الزهراء أمين</div><div class="trole">طالبة إعدادي — الرباط</div></div></div>
+        </div>
+        <div class="tcard rv">
+          <div class="tstars">★★★★★</div>
+          <p class="ttext">"تطبيق مزيان بزاف! كنتعلم من الدار بالسرعة ديالي. الشرح مبسط ومفهوم، وكاين تمارين على كل درس. نصح بيها لكل طالب."</p>
+          <div class="tauth"><div class="tav" style="background:rgba(240,180,41,.2)">👦</div><div><div class="tname">يحيى بنسودة</div><div class="trole">طالب باكالوريا — مراكش</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="fin">
+      <div>
+        <div class="brand"><div class="bmark">🎓</div><div class="bname">دجيتال <em>برو سكول</em></div></div>
+        <p class="fdesc">منصة تعليمية إلكترونية تغطي جميع المستويات الدراسية من الابتدائي حتى الثانوي وفق المنهج المغربي.</p>
+      </div>
+      <div class="fcol"><h4>المنصة</h4><ul>
+        <li><a onclick="go('home')">الرئيسية</a></li>
+        <li><a onclick="go('courses')">الدروس</a></li>
+        <li><a onclick="go('register')">التسجيل</a></li>
+      </ul></div>
+      <div class="fcol"><h4>المستويات</h4><ul>
+        <li><a onclick="filterAndGo('ابتدائي')">الابتدائي</a></li>
+        <li><a onclick="filterAndGo('إعدادي')">الإعدادي</a></li>
+        <li><a onclick="filterAndGo('ثانوي')">الثانوي</a></li>
+      </ul></div>
+      <div class="fcol"><h4>الدعم</h4><ul>
+        <li><a href="#">الأسئلة الشائعة</a></li>
+        <li><a href="#">تواصل معنا</a></li>
+        <li><a href="#">سياسة الخصوصية</a></li>
+      </ul></div>
+    </div>
+    <div class="fbot"><span>© 2025 دجيتال برو سكول — جميع الحقوق محفوظة</span><span>🇲🇦 صُنع بفخر في المغرب</span></div>
+    <div style="max-width:1280px;margin:12px auto 0;text-align:center;color:rgba(255,255,255,.3);font-size:.78rem;padding-bottom:4px">
+      من إنشاء: <span style="color:rgba(255,255,255,.55);font-weight:700">عزالدين مونا</span> &nbsp;•&nbsp; <span style="color:rgba(255,255,255,.55);font-weight:700">يونس جناح</span> &nbsp;•&nbsp; <span style="color:rgba(255,255,255,.55);font-weight:700">ياسين شاما</span>
+    </div>
+  </footer>
+
+</div><!-- /home -->
+
+<!-- ════════════ COURSES ════════════ -->
+<div class="pg" id="pg-courses">
+  <div class="cpwrap">
+    <div class="cphead">
+      <div class="eyebrow">📚 كتالوج الدروس</div>
+      <h2 class="stitle">جميع <span class="c">الدروس المتاحة</span></h2>
+      <p style="color:var(--muted);max-width:480px;margin:10px auto 0;font-size:.92rem;line-height:1.75">شرح واضح لجميع المواد — فلتر حسب المستوى أو المادة</p>
+    </div>
+
+    <!-- level filter -->
+    <div class="fbar" id="fbar-level">
+      <button class="fbtn on" onclick="setFilter('level','كل المستويات',this)">كل المستويات</button>
+      <button class="fbtn" onclick="setFilter('level','ابتدائي',this)">🏫 الابتدائي</button>
+      <button class="fbtn" onclick="setFilter('level','إعدادي',this)">📚 الإعدادي</button>
+      <button class="fbtn" onclick="setFilter('level','ثانوي',this)">🎓 الثانوي</button>
+    </div>
+    <!-- subject filter -->
+    <div class="fbar" id="fbar-subj">
+      <button class="fbtn on" onclick="setFilter('subj','كل المواد',this)">كل المواد</button>
+      <button class="fbtn" onclick="setFilter('subj','رياضيات',this)">🔢 الرياضيات</button>
+      <button class="fbtn" onclick="setFilter('subj','فيزياء',this)">⚗️ الفيزياء</button>
+      <button class="fbtn" onclick="setFilter('subj','عربية',this)">📝 العربية</button>
+      <button class="fbtn" onclick="setFilter('subj','فرنسية',this)">🇫🇷 الفرنسية</button>
+      <button class="fbtn" onclick="setFilter('subj','إنجليزية',this)">🇬🇧 الإنجليزية</button>
+      <button class="fbtn" onclick="setFilter('subj','تاريخ',this)">🌍 التاريخ</button>
+      <button class="fbtn" onclick="setFilter('subj','علوم',this)">🧬 العلوم</button>
+    </div>
+
+    <div class="cgrid" id="cgrid"></div>
+  </div>
+</div>
+
+<!-- ════════════ REGISTER ════════════ -->
+<div class="pg" id="pg-register">
+  <div class="rpwrap">
+    <div class="rleft">
+      <div class="eyebrow">✨ انضم إلينا</div>
+      <h2 class="rhead">ابدأ رحلتك نحو<br><span class="c">نتائج أفضل</span></h2>
+      <p class="rdesc">سجّل مجاناً وابدأ بمشاهدة الدروس فوراً. لا تحتاج لأي شيء غير جهازك وإرادتك للتعلم.</p>
+      <div class="perks">
+        <div class="perk"><div class="pico">🎬</div><div><div class="ptitle">دروس فيديو مشروحة</div><div class="pdesc">كل درس مشروح بطريقة واضحة مع أمثلة وتمارين محلولة.</div></div></div>
+        <div class="perk"><div class="pico">📝</div><div><div class="ptitle">امتحانات تفاعلية</div><div class="pdesc">اختبر نفسك بعد كل درس وتتبع تقدمك لحظة بلحظة.</div></div></div>
+        <div class="perk"><div class="pico">📱</div><div><div class="ptitle">تعلّم من أي جهاز</div><div class="pdesc">الموقع يعمل على الهاتف والكمبيوتر واللوحة الإلكترونية.</div></div></div>
+        <div class="perk"><div class="pico">🏆</div><div><div class="ptitle">شهادات إتمام</div><div class="pdesc">احصل على شهادة بعد إتمام كل وحدة دراسية.</div></div></div>
+      </div>
+    </div>
+    <div class="fwrap">
+      <div class="ftitle">انضم إلى دجيتال برو سكول</div>
+      <div class="fsub">أنشئ حسابك المجاني الآن</div>
+      <div class="tabs2">
+        <div class="tab2 on" onclick="switchTab('reg',this)">إنشاء حساب</div>
+        <div class="tab2" onclick="switchTab('log',this)">تسجيل الدخول</div>
+      </div>
+      <!-- register form -->
+      <div id="freg">
+        <div class="frow">
+          <div class="fg"><label class="fl">الاسم</label><input class="fi" type="text" placeholder="محمد"></div>
+          <div class="fg"><label class="fl">النسب</label><input class="fi" type="text" placeholder="البكري"></div>
+        </div>
+        <div class="fg"><label class="fl">البريد الإلكتروني</label><input class="fi" type="email" placeholder="example@email.com"></div>
+        <div class="fg"><label class="fl">رقم الهاتف</label><input class="fi" type="tel" placeholder="+212 6XX XXX XXX"></div>
+        <div class="fg"><label class="fl">المستوى الدراسي</label>
+          <select class="fs">
+            <option value="">اختر مستواك…</option>
+            <optgroup label="🏫 الابتدائي"><option>السنة الأولى ابتدائي</option><option>السنة الثانية ابتدائي</option><option>السنة الثالثة ابتدائي</option><option>السنة الرابعة ابتدائي</option><option>السنة الخامسة ابتدائي</option><option>السنة السادسة ابتدائي</option></optgroup>
+            <optgroup label="📚 الإعدادي"><option>السنة الأولى إعدادي</option><option>السنة الثانية إعدادي</option><option>السنة الثالثة إعدادي</option></optgroup>
+            <optgroup label="🎓 الثانوي"><option>السنة الأولى ثانوي</option><option>السنة الثانية ثانوي</option><option>السنة الأولى باكالوريا</option><option>السنة الثانية باكالوريا</option></optgroup>
+          </select>
+        </div>
+        <div class="fg"><label class="fl">كلمة المرور</label><input class="fi" type="password" placeholder="8 أحرف على الأقل"></div>
+        <div class="fcheck"><input type="checkbox" id="t" checked><label for="t">أوافق على <a href="#">شروط الاستخدام</a> و<a href="#">سياسة الخصوصية</a></label></div>
+        <button class="fsubmit" onclick="handleReg()">🚀 إنشاء حساب مجاني</button>
+        <div class="fdiv">أو</div>
+        <div class="sbtns"><button class="sbtn">🔵 Google</button><button class="sbtn">🔷 Facebook</button></div>
+      </div>
+      <!-- login form -->
+      <div id="flog" style="display:none">
+        <div class="fg"><label class="fl">البريد الإلكتروني</label><input class="fi" type="email" placeholder="example@email.com"></div>
+        <div class="fg"><label class="fl">كلمة المرور</label><input class="fi" type="password" placeholder="••••••••"></div>
+        <div style="text-align:left;margin-bottom:18px"><a href="#" style="color:var(--blue);font-size:.8rem;font-weight:700">نسيت كلمة المرور؟</a></div>
+        <button class="fsubmit" onclick="handleLog()">🔑 تسجيل الدخول</button>
+        <div class="fdiv">أو</div>
+        <div class="sbtns"><button class="sbtn">🔵 Google</button><button class="sbtn">🔷 Facebook</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── COURSES DATA ──
+const COURSES = [
+  // RIYAD
+  {id:1, level:'ابتدائي', subj:'رياضيات', emoji:'🔢', bg:'#eef2ff', title:'الرياضيات — الابتدائي',       desc:'الأعداد والعمليات الأساسية، الهندسة والقياس بطريقة مبسطة وممتعة للمبتدئين.', lv:'lbeg', lvlbl:'مبتدئ',    dur:'6 أسابيع', nb:'124', price:'مجاني'},
+  {id:2, level:'إعدادي',  subj:'رياضيات', emoji:'📐', bg:'#eef2ff', title:'الرياضيات — الإعدادي',        desc:'الجبر، المثلثات، الإحصاء والهندسة الفضائية مع تمارين محلولة لكل فصل.',          lv:'lint',  lvlbl:'متوسط',   dur:'8 أسابيع', nb:'198', price:'300 دهـ/شهر'},
+  {id:3, level:'ثانوي',   subj:'رياضيات', emoji:'∫',   bg:'#eef2ff', title:'الرياضيات — الثانوي والباك', desc:'التحليل، الجبر الخطي، الاحتمالات — تحضير شامل لامتحان الباكالوريا.',              lv:'ladv',  lvlbl:'متقدم',   dur:'10 أسابيع',nb:'218', price:'300 دهـ/شهر'},
+  // FIZIYA
+  {id:4, level:'إعدادي',  subj:'فيزياء',  emoji:'⚗️', bg:'#e8fff4', title:'الفيزياء والكيمياء — الإعدادي', desc:'الميكانيك، الكيمياء والكهرباء — شرح مبسط مع تجارب مصورة وتمارين تطبيقية.',    lv:'lint',  lvlbl:'متوسط',   dur:'8 أسابيع', nb:'154', price:'300 دهـ/شهر'},
+  {id:5, level:'ثانوي',   subj:'فيزياء',  emoji:'⚛️', bg:'#e8fff4', title:'الفيزياء والكيمياء — الثانوي', desc:'الديناميك، الموجات، الكيمياء العضوية وتحضير شامل لامتحانات الباكالوريا.',        lv:'ladv',  lvlbl:'متقدم',   dur:'10 أسابيع',nb:'143', price:'300 دهـ/شهر'},
+  // ARABIA
+  {id:6, level:'ابتدائي', subj:'عربية',   emoji:'📝', bg:'#fff8e0', title:'اللغة العربية — الابتدائي',    desc:'القراءة، الكتابة، القواعد الأساسية والتعبير بأسلوب بسيط ومناسب للأطفال.',         lv:'lbeg',  lvlbl:'مبتدئ',   dur:'6 أسابيع', nb:'89',  price:'مجاني'},
+  {id:7, level:'إعدادي',  subj:'عربية',   emoji:'✍️', bg:'#fff8e0', title:'اللغة العربية — الإعدادي',     desc:'النصوص الأدبية، الإنشاء، النحو والصرف — تقوية شاملة في اللغة العربية.',          lv:'lint',  lvlbl:'متوسط',   dur:'7 أسابيع', nb:'112', price:'300 دهـ/شهر'},
+  {id:8, level:'ثانوي',   subj:'عربية',   emoji:'📜', bg:'#fff8e0', title:'اللغة العربية — الثانوي',      desc:'الأدب العربي، البلاغة، النقد الأدبي وتقنيات الإنشاء لامتحانات الباكالوريا.',      lv:'ladv',  lvlbl:'متقدم',   dur:'9 أسابيع', nb:'97',  price:'300 دهـ/شهر'},
+  // FRANSIYA
+  {id:9, level:'ابتدائي', subj:'فرنسية',  emoji:'🇫🇷', bg:'#f0f0ff', title:'الفرنسية للمبتدئين',         desc:'أساسيات اللغة الفرنسية: المفردات، النطق والجمل البسيطة بطريقة ممتعة.',             lv:'lbeg',  lvlbl:'مبتدئ',   dur:'5 أسابيع', nb:'76',  price:'مجاني'},
+  {id:10,level:'إعدادي',  subj:'فرنسية',  emoji:'🗼', bg:'#f0f0ff', title:'الفرنسية — الإعدادي',          desc:'القواعد، التعبير الكتابي والشفهي — تحضير كامل لاجتياز الفرنسية بتفوق.',           lv:'lint',  lvlbl:'متوسط',   dur:'7 أسابيع', nb:'104', price:'300 دهـ/شهر'},
+  {id:11,level:'ثانوي',   subj:'فرنسية',  emoji:'📰', bg:'#f0f0ff', title:'الفرنسية — الثانوي والباك',   desc:'النصوص الأدبية، الإنشاء والتحليل — تحضير شامل لامتحانات الباكالوريا.',              lv:'ladv',  lvlbl:'متقدم',   dur:'8 أسابيع', nb:'88',  price:'300 دهـ/شهر'},
+  // INGLIZIYA
+  {id:12,level:'إعدادي',  subj:'إنجليزية',emoji:'🇬🇧', bg:'#e8f8ff', title:'الإنجليزية — الإعدادي',      desc:'Grammar, vocabulary, reading and writing — تعلّم الإنجليزية بطريقة تفاعلية.',      lv:'lint',  lvlbl:'متوسط',   dur:'7 أسابيع', nb:'96',  price:'300 دهـ/شهر'},
+  {id:13,level:'ثانوي',   subj:'إنجليزية',emoji:'🗽', bg:'#e8f8ff', title:'الإنجليزية — الثانوي',        desc:'Advanced grammar, essay writing and comprehension — تحضير لاجتياز الباكالوريا.',   lv:'ladv',  lvlbl:'متقدم',   dur:'8 أسابيع', nb:'82',  price:'300 دهـ/شهر'},
+  // TARIKH
+  {id:14,level:'ابتدائي', subj:'تاريخ',   emoji:'🏛️', bg:'#fff2e8', title:'التاريخ والجغرافيا — الابتدائي',desc:'المغرب والعالم — أحداث تاريخية وجغرافية بطريقة مبسطة وقصص شيقة.',              lv:'lbeg',  lvlbl:'مبتدئ',   dur:'5 أسابيع', nb:'68',  price:'مجاني'},
+  {id:15,level:'إعدادي',  subj:'تاريخ',   emoji:'🌍', bg:'#fff2e8', title:'التاريخ والجغرافيا — الإعدادي','desc':'التاريخ الحديث والمعاصر، الجغرافيا البشرية والطبيعية — دروس وافية ومنظمة.',    lv:'lint',  lvlbl:'متوسط',   dur:'7 أسابيع', nb:'132', price:'300 دهـ/شهر'},
+  {id:16,level:'ثانوي',   subj:'تاريخ',   emoji:'🗺️', bg:'#fff2e8', title:'التاريخ والجغرافيا — الثانوي', desc:'التاريخ المعاصر والجغرافيا الاقتصادية — تحضير شامل لاجتياز الباكالوريا.',        lv:'ladv',  lvlbl:'متقدم',   dur:'8 أسابيع', nb:'119', price:'300 دهـ/شهر'},
+  // ULUM
+  {id:17,level:'ابتدائي', subj:'علوم',    emoji:'🌱', bg:'#eefff4', title:'العلوم الطبيعية — الابتدائي', desc:'الطبيعة، الحيوانات والنباتات، الجسم البشري — اكتشاف العالم من حولنا.',             lv:'lbeg',  lvlbl:'مبتدئ',   dur:'5 أسابيع', nb:'78',  price:'مجاني'},
+  {id:18,level:'إعدادي',  subj:'علوم',    emoji:'🧬', bg:'#eefff4', title:'علوم الحياة والأرض — الإعدادي','desc':'الأحياء، الجيولوجيا، البيئة — دروس مصورة مع تجارب وشرح علمي مبسط.',           lv:'lint',  lvlbl:'متوسط',   dur:'7 أسابيع', nb:'109', price:'300 دهـ/شهر'},
+  {id:19,level:'ثانوي',   subj:'علوم',    emoji:'🔬', bg:'#eefff4', title:'علوم الحياة والأرض — الثانوي', desc:'الجينيات، علم الأعصاب، الجيولوجيا — تحضير شامل لاجتياز الباكالوريا العلمية.',   lv:'ladv',  lvlbl:'متقدم',   dur:'9 أسابيع', nb:'127', price:'300 دهـ/شهر'},
+];
+
+let activeLevel = 'كل المستويات';
+let activeSubj  = 'كل المواد';
+
+function renderCourses(){
+  let list = COURSES.filter(c=>{
+    const lOk = activeLevel === 'كل المستويات' || c.level === activeLevel;
+    const sOk = activeSubj  === 'كل المواد'    || c.subj  === activeSubj;
+    return lOk && sOk;
+  });
+  const g = document.getElementById('cgrid');
+  if(!list.length){
+    g.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--muted);font-size:1rem">لا توجد دروس متاحة لهذا الفلتر حالياً</div>';
+    return;
+  }
+  g.innerHTML = list.map(c=>`
+    <div class="ccard">
+      <div class="cthumb" style="background:${c.bg}">
+        <span style="font-size:${c.emoji.length>1?'3rem':'2.8rem'}">${c.emoji}</span>
+        <div class="clv ${c.lv}">${c.lvlbl}</div>
+      </div>
+      <div class="cbody">
+        <div class="ccat">${c.level === 'ابتدائي'?'🏫 الابتدائي': c.level==='إعدادي'?'📚 الإعدادي':'🎓 الثانوي'}</div>
+        <div class="ctitle">${c.title}</div>
+        <div class="cdesc">${c.desc}</div>
+        <div class="cmeta">
+          <div class="cinfo">⏱ ${c.dur} &nbsp;|&nbsp; 👥 <b>${c.nb}</b> طالب</div>
+          <div class="cprice">${c.price}</div>
+        </div>
+        <button class="cbtn" onclick="go('register')">سجّل في الدرس</button>
+      </div>
+    </div>`).join('');
+}
+
+function setFilter(type, val, btn){
+  const barId = type==='level' ? 'fbar-level' : 'fbar-subj';
+  document.querySelectorAll('#'+barId+' .fbtn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  if(type==='level') activeLevel = val;
+  else               activeSubj  = val;
+  renderCourses();
+}
+
+function filterAndGo(val){
+  // detect if level or subject
+  const levels = ['ابتدائي','إعدادي','ثانوي'];
+  if(levels.includes(val)){
+    activeLevel = val; activeSubj = 'كل المواد';
+    document.querySelectorAll('#fbar-level .fbtn').forEach(b=>{b.classList.remove('on'); if(b.textContent.includes(val))b.classList.add('on')});
+    document.querySelectorAll('#fbar-subj .fbtn').forEach((b,i)=>{ b.classList.remove('on'); if(i===0)b.classList.add('on'); });
+  } else {
+    activeSubj = val; activeLevel = 'كل المستويات';
+    document.querySelectorAll('#fbar-subj .fbtn').forEach(b=>{b.classList.remove('on'); if(b.textContent.includes(val))b.classList.add('on')});
+    document.querySelectorAll('#fbar-level .fbtn').forEach((b,i)=>{ b.classList.remove('on'); if(i===0)b.classList.add('on'); });
+  }
+  renderCourses();
+  go('courses');
+}
+
+renderCourses();
+
+// ── NAV ──
+function go(name){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.getElementById('pg-'+name).classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(initRv,120);
+}
+
+// ── TABS ──
+function switchTab(t,el){
+  document.querySelectorAll('.tab2').forEach(x=>x.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById('freg').style.display = t==='reg'?'block':'none';
+  document.getElementById('flog').style.display = t==='log'?'block':'none';
+}
+
+// ── TOAST ──
+function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('sh');setTimeout(()=>e.classList.remove('sh'),3500)}
+function handleReg(){toast('🎉 تم إنشاء حسابك بنجاح! مرحباً بك في دجيتال برو سكول')}
+function handleLog(){toast('👋 تم تسجيل دخولك بنجاح!')}
+
+// ── SCROLL REVEAL ──
+function initRv(){
+  const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target)}})},{threshold:.1});
+  document.querySelectorAll('.rv').forEach(el=>{el.classList.remove('vis');obs.observe(el)});
+}
+initRv();
+window.addEventListener('scroll',()=>document.getElementById('H').classList.toggle('sc',scrollY>30));
+</script>
+</body>
+</html>
